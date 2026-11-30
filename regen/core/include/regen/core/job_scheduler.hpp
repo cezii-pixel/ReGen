@@ -18,14 +18,11 @@ namespace regen {
 // Tasks are drained before workers exit during shutdown.
 class JobScheduler final {
 public:
-    explicit JobScheduler(std::size_t worker_count = std::thread::hardware_concurrency()) {
-        if (worker_count == 0) {
-            worker_count = 1;
-        }
-
-        workers_.reserve(worker_count);
+    explicit JobScheduler(std::size_t worker_count = std::thread::hardware_concurrency())
+        : worker_count_(worker_count == 0 ? 1 : worker_count) {
+        workers_.reserve(worker_count_);
         try {
-            for (std::size_t i = 0; i < worker_count; ++i) {
+            for (std::size_t i = 0; i < worker_count_; ++i) {
                 workers_.emplace_back([this] { worker_loop(); });
             }
         } catch (...) {
