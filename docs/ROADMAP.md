@@ -1,0 +1,45 @@
+# ReGen Roadmap
+
+This roadmap is a sequence of engineering gates, not a promise of feature completeness by a fixed date.
+
+## Stage 0: Repository and build foundation
+- [x] Establish repository and license file
+- [x] Add standalone C++20 core smoke test
+- [ ] Pin Godot upstream tag and commit
+- [ ] Import upstream source and establish upstream-sync workflow
+- [ ] Build upstream baseline on desktop and Android CI
+
+## Stage 1: Core runtime
+- [ ] Engine lifecycle and module registry
+- [ ] Job scheduler prototype
+- [ ] Resource ownership and diagnostics
+- [ ] ECS prototype with serialization tests
+
+## Stage 2: Rendering
+- [ ] Baseline PBR material workflow
+- [ ] Lighting, shadows, LOD, culling, and instancing
+- [ ] Scalable post-processing
+- [ ] GPU/CPU profiling and image regression tests
+
+## Stage 3: Simulation and animation
+- [ ] Physics integration and regression suite
+- [ ] Skeletal animation, blending, and IK extensions
+- [ ] Cloth/ragdoll experiments behind feature flags
+
+## Stage 4: World systems
+- [ ] Terrain and streaming
+- [ ] Vegetation and biome tooling
+- [ ] Water, weather, and atmosphere
+- [ ] Memory and thermal budgets for mobile
+
+## Stage 5: AI, audio, and networking
+- [ ] Navigation and behavior tools
+- [ ] Spatial audio and environmental effects
+- [ ] Replication, RPC, and network test harness
+
+## Stage 6: Editor and release engineering
+- [ ] ReGen project/editor workflows
+- [ ] Asset import and validation pipeline
+- [ ] Reproducible builds, packaging, documentation, and release QA
+
+A stage is complete only when its acceptance tests, documentation, and platform results are available.

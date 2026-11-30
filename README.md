@@ -1,0 +1,37 @@
+# ReGen Engine
+
+ReGen is a cross-platform engine project targeting desktop and mobile. The selected strategy is a **Godot-based fork with independently developed ReGen systems**, integrated incrementally rather than replacing mature upstream systems prematurely.
+
+> **Status: bootstrap stage.** This commit establishes the repository structure and a small, buildable C++ core. It is not yet a complete engine, editor, renderer, or Godot fork.
+
+## Targets
+
+- Desktop: Windows and Linux
+- Mobile: Android and iOS
+- Languages: C++ for engine code; Rust may be introduced for isolated modules where it provides a measurable benefit.
+- Build system: CMake for ReGen-owned standalone modules; Godot's upstream build system remains authoritative for the engine fork.
+
+## Repository map
+
+- `regen/core`: ReGen-owned core primitives
+- `docs`: architecture, roadmap, and contribution policy
+- `tests`: automated tests
+- `upstream`: upstream pinning and patch metadata (source import is pending)
+
+## Build the current core
+
+Requires CMake 3.20+ and a C++20 compiler.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build --output-on-failure
+```
+
+The current smoke test validates only the ReGen version API.
+
+## Upstream policy
+
+Godot is the selected foundation candidate. Before importing it, the project must pin an exact upstream release/commit, preserve its MIT license and third-party notices, establish an upstream-sync branch, and document every ReGen patch. No upstream source is claimed to be present yet.
+
+See [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md), and [Third-party notices](THIRD_PARTY_NOTICES.md).
