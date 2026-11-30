@@ -15,7 +15,8 @@ This roadmap is a sequence of engineering gates, not a promise of feature comple
 - [ ] Resource ownership and diagnostics
 - [x] Entity handle and lifecycle prototype with stale-handle test
 - [x] Dense component pool prototype with generation-aware lookup
-- [ ] Registry-level component ownership and serialization tests
+- [x] Registry-level component ownership and automatic component cleanup tests
+- [ ] Serialization and system scheduling
 
 ## Stage 2: Rendering
 - [ ] Baseline PBR material workflow
