@@ -144,8 +144,8 @@ private:
 
     mutable std::shared_mutex mutex_;
     std::unordered_map<std::string, Entry> resources_;
-    std::atomic<std::size_t> cache_hits_{0};
-    std::atomic<std::size_t> cache_misses_{0};
+    mutable std::atomic<std::size_t> cache_hits_{0};
+    mutable std::atomic<std::size_t> cache_misses_{0};
 };
 
 } // namespace regen
