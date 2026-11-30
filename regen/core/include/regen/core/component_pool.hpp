@@ -23,6 +23,9 @@ public:
         if (has(entity)) {
             throw std::logic_error("Entity already owns this component type");
         }
+        if (sparse_.contains(entity.index)) {
+            throw std::logic_error("Stale component must be removed before entity index reuse");
+        }
 
         const std::size_t dense_index = components_.size();
         entities_.push_back(entity);
@@ -34,7 +37,11 @@ public:
         }
 
         try {
-            sparse_.emplace(entity.index, dense_index);
+            const auto [it, inserted] = sparse_.emplace(entity.index, dense_index);
+            (void)it;
+            if (!inserted) {
+                throw std::logic_error("Component sparse index collision");
+            }
         } catch (...) {
             components_.pop_back();
             entities_.pop_back();
