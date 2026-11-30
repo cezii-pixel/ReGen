@@ -24,4 +24,8 @@ if(BUILD_TESTING)
     add_executable(regen_component_pool_test tests/core/component_pool.cpp)
     target_link_libraries(regen_component_pool_test PRIVATE regen_core)
     add_test(NAME regen_component_pool_test COMMAND regen_component_pool_test)
+
+    add_executable(regen_world_test tests/core/world.cpp)
+    target_link_libraries(regen_world_test PRIVATE regen_core)
+    add_test(NAME regen_world_test COMMAND regen_world_test)
 endif()
