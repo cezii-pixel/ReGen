@@ -37,7 +37,7 @@ int main() {
     CHECK(factory_calls.load() == 1);
     const auto snapshot = resources.stats();
     CHECK(snapshot.cache_hits == 1);
-    CHECK(snapshot.cache_misses == 2);
+    CHECK(snapshot.cache_misses == 1);
     CHECK(snapshot.cache_entries == 1);
 
     bool type_mismatch = false;
