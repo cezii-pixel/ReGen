@@ -27,7 +27,7 @@ Entity EntityRegistry::create() {
     return Entity{index, slot.generation};
 }
 
-bool EntityRegistry::destroy(Entity entity) noexcept {
+bool EntityRegistry::destroy(Entity entity) {
     if (!is_alive(entity)) {
         return false;
     }
