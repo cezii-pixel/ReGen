@@ -14,7 +14,7 @@ ReGen follows a fork-and-extend strategy using Godot as the upstream engine foun
 
 ## Current standalone ECS prototype
 
-`regen/core` currently provides a generation-checked `EntityRegistry`, a dense `ComponentPool<T>`, and a `World` facade that owns component pools and removes an entity's components before invalidating its handle. Component pools use swap-and-pop removal and require component types to be nothrow move-assignable. `JobScheduler` provides a fixed worker pool, future-based task submission, an idle barrier, exception propagation through futures, and a draining shutdown. The ECS prototype is not yet a query/view system or serialization layer, and is not a replacement for Godot's SceneTree.
+`regen/core` currently provides a generation-checked `EntityRegistry`, a dense `ComponentPool<T>`, and a `World` facade that owns component pools and removes an entity's components before invalidating its handle. Component pools use swap-and-pop removal and require component types to be nothrow move-assignable. `JobScheduler` provides a fixed worker pool, future-based task submission, an idle barrier, exception propagation through futures, and a draining shutdown. The ECS prototype is not yet a query/view system or serialization layer, and is not a replacement for Godot's SceneTree. `ResourceManager` is a thread-safe typed cache with shared ownership, lazy factory loading, explicit eviction, and handles that remain valid after eviction.
 
 ## Module boundaries
 
