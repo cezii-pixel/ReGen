@@ -13,7 +13,8 @@ This roadmap is a sequence of engineering gates, not a promise of feature comple
 - [ ] Engine lifecycle and module registry
 - [ ] Job scheduler prototype
 - [ ] Resource ownership and diagnostics
-- [ ] ECS prototype with serialization tests
+- [x] Entity handle and lifecycle prototype with stale-handle test
+- [ ] ECS component storage and serialization tests
 
 ## Stage 2: Rendering
 - [ ] Baseline PBR material workflow
