@@ -11,7 +11,7 @@ This roadmap is a sequence of engineering gates, not a promise of feature comple
 
 ## Stage 1: Core runtime
 - [ ] Engine lifecycle and module registry
-- [ ] Job scheduler prototype
+- [x] Job scheduler prototype (fixed worker pool, futures, idle barrier, draining shutdown, exception propagation; automated test added)
 - [ ] Resource ownership and diagnostics
 - [x] Entity handle and lifecycle prototype with stale-handle test
 - [x] Dense component pool prototype with generation-aware lookup
