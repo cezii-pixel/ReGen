@@ -32,6 +32,10 @@ bool EntityRegistry::destroy(Entity entity) {
         return false;
     }
 
+    // Allocate the free-list entry before mutating the slot. If allocation fails,
+    // the entity remains alive and the registry stays consistent.
+    free_indices_.push_back(entity.index);
+
     Slot& slot = slots_[entity.index];
     slot.alive = false;
 
@@ -40,8 +44,6 @@ bool EntityRegistry::destroy(Entity entity) {
     if (slot.generation == 0) {
         slot.generation = 1;
     }
-
-    free_indices_.push_back(entity.index);
     --alive_count_;
     return true;
 }
