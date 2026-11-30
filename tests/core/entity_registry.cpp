@@ -1,30 +1,33 @@
 #include "regen/core/entity_registry.hpp"
 
-#include <cassert>
+#define CHECK(condition) do { if (!(condition)) return __LINE__; } while (false)
 
 int main() {
     regen::EntityRegistry registry;
 
     const auto first = registry.create();
-    assert(first.valid());
-    assert(registry.is_alive(first));
-    assert(registry.alive_count() == 1);
+    CHECK(first.valid());
+    CHECK(registry.is_alive(first));
+    CHECK(registry.alive_count() == 1);
 
-    assert(registry.destroy(first));
-    assert(!registry.is_alive(first));
-    assert(!registry.destroy(first));
-    assert(registry.alive_count() == 0);
+    const bool destroyed = registry.destroy(first);
+    CHECK(destroyed);
+    CHECK(!registry.is_alive(first));
+    const bool destroyed_again = registry.destroy(first);
+    CHECK(!destroyed_again);
+    CHECK(registry.alive_count() == 0);
 
     const auto reused = registry.create();
-    assert(reused.index == first.index);
-    assert(reused.generation != first.generation);
-    assert(registry.is_alive(reused));
-    assert(!registry.is_alive(first));
-    assert(registry.alive_count() == 1);
+    CHECK(reused.index == first.index);
+    CHECK(reused.generation != first.generation);
+    CHECK(registry.is_alive(reused));
+    CHECK(!registry.is_alive(first));
+    CHECK(registry.alive_count() == 1);
 
     const regen::Entity invalid{};
-    assert(!registry.is_alive(invalid));
-    assert(!registry.destroy(invalid));
+    CHECK(!registry.is_alive(invalid));
+    const bool destroyed_invalid = registry.destroy(invalid);
+    CHECK(!destroyed_invalid);
 
     return 0;
 }
