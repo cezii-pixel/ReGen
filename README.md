@@ -13,7 +13,7 @@ ReGen is a cross-platform engine project targeting desktop and mobile. The selec
 
 ## Repository map
 
-- `regen/core`: ReGen-owned core primitives, including version metadata and generation-safe entity handles
+- `regen/core`: ReGen-owned core primitives, including version metadata, generation-safe entity handles, and dense component storage
 - `docs`: architecture, roadmap, and contribution policy
 - `tests`: automated tests
 - `upstream`: upstream pinning and patch metadata (source import is pending)
@@ -28,7 +28,7 @@ cmake --build build --config Release
 ctest --test-dir build --output-on-failure
 ```
 
-The current tests validate the version API and generation-safe entity lifecycle. Entity component storage, serialization, and system scheduling are not implemented yet.
+The current tests validate version metadata, generation-safe entity lifecycle, and a dense component pool. Full ECS orchestration, serialization, and system scheduling are not implemented yet.
 
 ## Upstream policy
 
