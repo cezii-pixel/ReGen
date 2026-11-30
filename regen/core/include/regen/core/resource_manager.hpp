@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <memory>
 #include <mutex>
 #include <shared_mutex>
@@ -10,6 +11,12 @@
 #include <utility>
 
 namespace regen {
+
+struct ResourceManagerStats {
+    std::size_t cache_hits{0};
+    std::size_t cache_misses{0};
+    std::size_t cache_entries{0};
+};
 
 // Thread-safe, shared-ownership cache for engine resources.
 // A resource remains alive while any caller retains its shared_ptr, even
@@ -44,9 +51,11 @@ public:
             std::shared_lock lock(mutex_);
             const auto found = resources_.find(key);
             if (found != resources_.end()) {
+                cache_hits_.fetch_add(1, std::memory_order_relaxed);
                 return cast<T>(found->second);
             }
         }
+        cache_misses_.fetch_add(1, std::memory_order_relaxed);
 
         // Do not execute user code while holding the manager lock.
         std::shared_ptr<T> created = std::forward<Factory>(factory)();
@@ -73,8 +82,10 @@ public:
         std::shared_lock lock(mutex_);
         const auto found = resources_.find(key);
         if (found == resources_.end()) {
+            cache_misses_.fetch_add(1, std::memory_order_relaxed);
             throw std::out_of_range("Resource key was not found");
         }
+        cache_hits_.fetch_add(1, std::memory_order_relaxed);
         return cast<T>(found->second);
     }
 
@@ -98,6 +109,20 @@ public:
         return resources_.size();
     }
 
+    [[nodiscard]] ResourceManagerStats stats() const {
+        std::shared_lock lock(mutex_);
+        return {
+            cache_hits_.load(std::memory_order_relaxed),
+            cache_misses_.load(std::memory_order_relaxed),
+            resources_.size()
+        };
+    }
+
+    void reset_stats() noexcept {
+        cache_hits_.store(0, std::memory_order_relaxed);
+        cache_misses_.store(0, std::memory_order_relaxed);
+    }
+
 private:
     static void validate_key(const std::string& key) {
         if (key.empty()) {
@@ -119,6 +144,8 @@ private:
 
     mutable std::shared_mutex mutex_;
     std::unordered_map<std::string, Entry> resources_;
+    std::atomic<std::size_t> cache_hits_{0};
+    std::atomic<std::size_t> cache_misses_{0};
 };
 
 } // namespace regen
