@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <unordered_map>
 #include <utility>
+#include <type_traits>
 #include <vector>
 
 namespace regen {
@@ -14,6 +15,9 @@ namespace regen {
 // Components are stored contiguously; removal uses swap-and-pop.
 template <typename T>
 class ComponentPool final {
+    static_assert(std::is_nothrow_move_assignable_v<T>,
+                  "Component types must be nothrow move-assignable for swap-and-pop removal");
+
 public:
     template <typename... Args>
     T& emplace(Entity entity, Args&&... args) {
@@ -88,7 +92,8 @@ public:
         if (removed_index != last_index) {
             components_[removed_index] = std::move(components_[last_index]);
             entities_[removed_index] = entities_[last_index];
-            sparse_[entities_[removed_index].index] = removed_index;
+            const auto moved = sparse_.find(entities_[removed_index].index);
+            moved->second = removed_index;
         }
 
         components_.pop_back();
