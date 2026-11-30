@@ -13,7 +13,7 @@ public:
     [[nodiscard]] Entity create();
 
     // Returns false when the handle is invalid, stale, or already destroyed.
-    [[nodiscard]] bool destroy(Entity entity) noexcept;
+    [[nodiscard]] bool destroy(Entity entity);
 
     [[nodiscard]] bool is_alive(Entity entity) const noexcept;
     [[nodiscard]] std::size_t alive_count() const noexcept;
