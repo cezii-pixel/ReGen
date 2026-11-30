@@ -35,6 +35,10 @@ int main() {
     });
     CHECK(cached == texture);
     CHECK(factory_calls.load() == 1);
+    const auto snapshot = resources.stats();
+    CHECK(snapshot.cache_hits == 1);
+    CHECK(snapshot.cache_misses == 2);
+    CHECK(snapshot.cache_entries == 1);
 
     bool type_mismatch = false;
     try {
@@ -105,6 +109,10 @@ int main() {
 
     resources.clear();
     CHECK(resources.size() == 0);
+    CHECK(resources.stats().cache_entries == 0);
+    resources.reset_stats();
+    CHECK(resources.stats().cache_hits == 0);
+    CHECK(resources.stats().cache_misses == 0);
     CHECK(clip->frames == 128);
     return 0;
 }
