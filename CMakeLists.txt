@@ -20,4 +20,8 @@ if(BUILD_TESTING)
     add_executable(regen_entity_registry_test tests/core/entity_registry.cpp)
     target_link_libraries(regen_entity_registry_test PRIVATE regen_core)
     add_test(NAME regen_entity_registry_test COMMAND regen_entity_registry_test)
+
+    add_executable(regen_component_pool_test tests/core/component_pool.cpp)
+    target_link_libraries(regen_component_pool_test PRIVATE regen_core)
+    add_test(NAME regen_component_pool_test COMMAND regen_component_pool_test)
 endif()
