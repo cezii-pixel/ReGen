@@ -5,6 +5,7 @@
 #include <functional>
 #include <future>
 #include <mutex>
+#include <memory>
 #include <queue>
 #include <stdexcept>
 #include <thread>
