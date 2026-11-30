@@ -5,6 +5,7 @@ include(CTest)
 
 add_library(regen_core
     regen/core/src/version.cpp
+    regen/core/src/entity_registry.cpp
 )
 target_include_directories(regen_core PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/regen/core/include>
@@ -15,4 +16,8 @@ if(BUILD_TESTING)
     add_executable(regen_core_smoke tests/core/version_smoke.cpp)
     target_link_libraries(regen_core_smoke PRIVATE regen_core)
     add_test(NAME regen_core_smoke COMMAND regen_core_smoke)
+
+    add_executable(regen_entity_registry_test tests/core/entity_registry.cpp)
+    target_link_libraries(regen_entity_registry_test PRIVATE regen_core)
+    add_test(NAME regen_entity_registry_test COMMAND regen_entity_registry_test)
 endif()
