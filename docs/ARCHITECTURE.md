@@ -12,6 +12,10 @@ ReGen follows a fork-and-extend strategy using Godot as the upstream engine foun
 4. **Tools and editor**: import pipeline, material/world/animation tools, profiler, project management.
 5. **Platform layer**: Windows, Linux, Android, iOS, subject to upstream and toolchain support.
 
+## Current standalone ECS prototype
+
+`regen/core` currently provides a generation-checked `EntityRegistry`, a dense `ComponentPool<T>`, and a `World` facade that owns component pools and removes an entity's components before invalidating its handle. Component pools use swap-and-pop removal and require component types to be nothrow move-assignable. This prototype is not yet a full scheduler, query/view system, serialization layer, or replacement for Godot's SceneTree.
+
 ## Module boundaries
 
 - Core must not depend on rendering, audio, or gameplay modules.
