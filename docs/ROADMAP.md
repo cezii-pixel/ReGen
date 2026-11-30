@@ -11,9 +11,10 @@ This roadmap is a sequence of engineering gates, not a promise of feature comple
 
 ## Stage 1: Core runtime
 - [ ] Engine lifecycle and module registry
-- [~] Job scheduler prototype (fixed worker pool, futures, idle barrier, draining shutdown, exception propagation; awaiting green CI)
-- [~] Resource manager prototype (typed thread-safe cache, shared ownership, lazy factory loading, explicit eviction; awaiting green CI)
-- [ ] Resource diagnostics, budgets, and leak reporting
+- [x] Job scheduler prototype (fixed worker pool, futures, idle barrier, draining shutdown, exception propagation; Ubuntu and Windows CI passed)
+- [x] Resource manager prototype (typed thread-safe cache, shared ownership, lazy factory loading, explicit eviction; Ubuntu and Windows CI passed)
+- [x] Basic resource cache diagnostics (hit, miss, entry counters)
+- [ ] Resource byte budgets, GPU memory accounting, and leak reporting
 - [x] Entity handle and lifecycle prototype with stale-handle test
 - [x] Dense component pool prototype with generation-aware lookup
 - [x] Registry-level component ownership and automatic component cleanup tests
