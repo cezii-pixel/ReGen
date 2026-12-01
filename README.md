@@ -28,7 +28,7 @@ cmake --build build --config Release
 ctest --test-dir build --output-on-failure
 ```
 
-The current tests validate version metadata, generation-safe entity lifecycle, dense component storage, World-level component cleanup, fixed-pool job scheduling, and typed resource caching. `JobScheduler` provides futures, an idle barrier, exception propagation, and draining shutdown. `ResourceManager` supports configurable estimated CPU/GPU cache budgets, cache byte/high-water statistics, and diagnostics for outstanding shared-pointer owners. Memory values are caller-supplied estimates, not hardware GPU telemetry; outstanding references are not proof of leaks. Full serialization and ECS system scheduling are not implemented yet.
+The current tests validate version metadata, generation-safe entity lifecycle, dense component storage, World-level component cleanup, fixed-pool job scheduling, deterministic ECS system scheduling, and typed resource caching. `JobScheduler` provides futures, an idle barrier, exception propagation, and draining shutdown. `ResourceManager` supports configurable estimated CPU/GPU cache budgets, cache byte/high-water statistics, and diagnostics for outstanding shared-pointer owners. Memory values are caller-supplied estimates, not hardware GPU telemetry; outstanding references are not proof of leaks. Full serialization and ECS system scheduling are not implemented yet.
 
 ## Upstream policy
 

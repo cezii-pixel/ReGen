@@ -38,4 +38,8 @@ if(BUILD_TESTING)
     add_executable(regen_resource_manager_test tests/core/resource_manager.cpp)
     target_link_libraries(regen_resource_manager_test PRIVATE regen_core)
     add_test(NAME regen_resource_manager_test COMMAND regen_resource_manager_test)
+
+    add_executable(regen_system_scheduler_test tests/core/system_scheduler.cpp)
+    target_link_libraries(regen_system_scheduler_test PRIVATE regen_core)
+    add_test(NAME regen_system_scheduler_test COMMAND regen_system_scheduler_test)
 endif()

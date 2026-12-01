@@ -18,7 +18,8 @@ This roadmap is a sequence of engineering gates, not a promise of feature comple
 - [x] Entity handle and lifecycle prototype with stale-handle test
 - [x] Dense component pool prototype with generation-aware lookup
 - [x] Registry-level component ownership and automatic component cleanup tests
-- [ ] Serialization and system scheduling
+- [ ] Serialization
+- [x] Deterministic sequential ECS system scheduler with phases, priorities, dependency ordering, cycle detection, and mutation guards (parallel World mutation remains out of scope)
 
 ## Stage 2: Rendering
 - [ ] Baseline PBR material workflow
