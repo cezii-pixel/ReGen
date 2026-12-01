@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cstddef>
 #include <limits>
 #include <memory>
 #include <mutex>
@@ -69,9 +70,9 @@ private:
 public:
     // A zero budget means unlimited. Budgets apply to cached estimates only.
     explicit ResourceManager(
-        std::size_t cpu_budget_bytes = 0,
-        std::size_t gpu_budget_bytes = 0) noexcept
-        : cpu_budget_bytes_(cpu_budget_bytes), gpu_budget_bytes_(gpu_budget_bytes) {}
+        std::size_t cpu_budget_bytes_bytes = 0,
+        std::size_t gpu_budget_bytes_bytes = 0) noexcept
+        : cpu_budget_bytes_bytes_(cpu_budget_bytes_bytes), gpu_budget_bytes_bytes_(gpu_budget_bytes_bytes) {}
 
     ResourceManager(const ResourceManager&) = delete;
     ResourceManager& operator=(const ResourceManager&) = delete;
@@ -108,8 +109,8 @@ public:
             return cast<T>(found->second);
         }
 
-        if (exceeds_budget(cached_cpu_bytes_, memory.cpu_bytes, cpu_budget_) ||
-            exceeds_budget(cached_gpu_bytes_, memory.gpu_bytes, gpu_budget_)) {
+        if (exceeds_budget(cached_cpu_bytes_, memory.cpu_bytes, cpu_budget_bytes_) ||
+            exceeds_budget(cached_gpu_bytes_, memory.gpu_bytes, gpu_budget_bytes_)) {
             budget_rejections_.fetch_add(1, std::memory_order_relaxed);
             throw std::length_error("Resource memory budget exceeded for key: " + key);
         }
@@ -239,8 +240,8 @@ private:
 
     mutable std::shared_mutex mutex_;
     std::unordered_map<std::string, Entry> resources_;
-    const std::size_t cpu_budget_bytes_{0};
-    const std::size_t gpu_budget_bytes_{0};
+    const std::size_t cpu_budget_bytes_bytes_{0};
+    const std::size_t gpu_budget_bytes_bytes_{0};
     std::size_t cached_cpu_bytes_{0};
     std::size_t cached_gpu_bytes_{0};
     std::size_t peak_cached_cpu_bytes_{0};
