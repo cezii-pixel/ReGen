@@ -70,9 +70,9 @@ private:
 public:
     // A zero budget means unlimited. Budgets apply to cached estimates only.
     explicit ResourceManager(
-        std::size_t cpu_budget_bytes_bytes = 0,
-        std::size_t gpu_budget_bytes_bytes = 0) noexcept
-        : cpu_budget_bytes_bytes_(cpu_budget_bytes_bytes), gpu_budget_bytes_bytes_(gpu_budget_bytes_bytes) {}
+        std::size_t cpu_budget_bytes = 0,
+        std::size_t gpu_budget_bytes = 0) noexcept
+        : cpu_budget_bytes_(cpu_budget_bytes), gpu_budget_bytes_(gpu_budget_bytes) {}
 
     ResourceManager(const ResourceManager&) = delete;
     ResourceManager& operator=(const ResourceManager&) = delete;
@@ -240,8 +240,8 @@ private:
 
     mutable std::shared_mutex mutex_;
     std::unordered_map<std::string, Entry> resources_;
-    const std::size_t cpu_budget_bytes_bytes_{0};
-    const std::size_t gpu_budget_bytes_bytes_{0};
+    const std::size_t cpu_budget_bytes_{0};
+    const std::size_t gpu_budget_bytes_{0};
     std::size_t cached_cpu_bytes_{0};
     std::size_t cached_gpu_bytes_{0};
     std::size_t peak_cached_cpu_bytes_{0};
