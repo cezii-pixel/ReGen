@@ -14,7 +14,7 @@ This roadmap is a sequence of engineering gates, not a promise of feature comple
 - [x] Job scheduler prototype (fixed worker pool, futures, idle barrier, draining shutdown, exception propagation; Ubuntu and Windows CI passed)
 - [x] Resource manager prototype (typed thread-safe cache, shared ownership, lazy factory loading, explicit eviction; Ubuntu and Windows CI passed)
 - [x] Basic resource cache diagnostics (hit, miss, entry counters)
-- [ ] Resource byte budgets, GPU memory accounting, and leak reporting
+- [x] Estimated CPU/GPU cache byte budgets, high-water usage stats, and external shared-reference diagnostics (not hardware telemetry or proof of leaks)
 - [x] Entity handle and lifecycle prototype with stale-handle test
 - [x] Dense component pool prototype with generation-aware lookup
 - [x] Registry-level component ownership and automatic component cleanup tests

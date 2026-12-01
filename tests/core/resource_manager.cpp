@@ -89,6 +89,51 @@ int main() {
     CHECK(null_factory);
 
     // Concurrent access to one key must converge on one cached instance.
+    // Estimated CPU/GPU cache budgets are enforced atomically at insertion.
+    regen::ResourceManager budgeted(1024, 512);
+    auto budget_texture = budgeted.load<Texture>("budgeted/terrain", [] {
+        return std::make_shared<Texture>(12);
+    }, {700, 400});
+    CHECK(budget_texture && budget_texture->id == 12);
+    auto budget_stats = budgeted.stats();
+    CHECK(budget_stats.cached_cpu_bytes == 700);
+    CHECK(budget_stats.cached_gpu_bytes == 400);
+    CHECK(budget_stats.peak_cached_cpu_bytes == 700);
+    CHECK(budget_stats.peak_cached_gpu_bytes == 400);
+    auto references = budgeted.external_references();
+    CHECK(references.size() == 1);
+    CHECK(references.front().key == "budgeted/terrain");
+    CHECK(references.front().external_owners == 1);
+    CHECK(references.front().estimated_cpu_bytes == 700);
+    CHECK(references.front().estimated_gpu_bytes == 400);
+
+    bool budget_rejected = false;
+    try {
+        (void)budgeted.load<AudioClip>("budgeted/overflow", [] {
+            return std::make_shared<AudioClip>();
+        }, {400, 0});
+    } catch (const std::length_error&) {
+        budget_rejected = true;
+    }
+    CHECK(budget_rejected);
+    CHECK(budgeted.size() == 1);
+    CHECK(budgeted.stats().budget_rejections == 1);
+
+    CHECK(budgeted.unload("budgeted/terrain"));
+    CHECK(budgeted.stats().cached_cpu_bytes == 0);
+    CHECK(budgeted.stats().cached_gpu_bytes == 0);
+    CHECK(budget_texture->id == 12); // External handle survives cache eviction.
+    auto budget_clip = budgeted.load<AudioClip>("budgeted/audio", [] {
+        return std::make_shared<AudioClip>();
+    }, {1024, 512});
+    CHECK(budget_clip->frames == 128);
+    CHECK(budgeted.stats().cached_cpu_bytes == 1024);
+    CHECK(budgeted.stats().cached_gpu_bytes == 512);
+    budgeted.clear();
+    CHECK(budgeted.stats().cached_cpu_bytes == 0);
+    CHECK(budgeted.stats().cached_gpu_bytes == 0);
+    CHECK(budget_clip->frames == 128);
+
     regen::ResourceManager concurrent;
     std::vector<std::shared_ptr<Texture>> results(16);
     std::vector<std::thread> threads;
