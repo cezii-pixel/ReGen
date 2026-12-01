@@ -18,10 +18,11 @@ int main() {
 
     regen::SystemScheduler scheduler;
     std::vector<std::string> order;
+    bool context_valid = false;
 
     scheduler.add("move", regen::SystemPhase::Update, [&](regen::SystemContext& context) {
-        CHECK(context.phase == regen::SystemPhase::Update);
-        CHECK(context.delta_seconds == 0.016);
+        context_valid = context.phase == regen::SystemPhase::Update &&
+                        context.delta_seconds == 0.016;
         context.world.get<Counter>(entity).value += 2;
         order.push_back("move");
     }, 0, {"input"});
@@ -51,6 +52,7 @@ int main() {
     CHECK(scheduler.system_count(regen::SystemPhase::Update) == 2);
     scheduler.run_all(world, 0.016);
     CHECK((order == std::vector<std::string>{"pre", "fixed", "input", "move", "post", "render"}));
+    CHECK(context_valid);
     CHECK(world.get<Counter>(entity).value == 3);
 
     bool duplicate_rejected = false;
